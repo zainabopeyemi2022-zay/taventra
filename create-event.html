@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create an Event | Taventra</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/create-event.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/create-event.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" href="index.html">
+        <span class="brand-mark">t</span>
+        taventra<span class="brand-dot">.</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+<nav class="main-nav" id="mainNav">
+    <a href="events.html">Discover</a>
+    <a href="organizer-dashboard.html">My workspace</a>
+</nav>
+
+    <div class="header-actions">
+        <a href="organizer-dashboard.html">Back to dashboard</a>
+    </div>
+
+</header>
+
+
+<main class="create-event-page">
+
+    <section class="create-event-heading">
+
+        <span class="eyebrow">EVENT MANAGEMENT</span>
+
+        <h1>Bring your next <span>event to life.</span></h1>
+
+        <p>
+            Tell us about the experience you're creating.
+            We'll help you put it in front of the right people.
+        </p>
+
+    </section>
+
+
+    <form id="createEventForm">
+
+        <section class="event-form-section">
+
+            <div class="form-section-heading">
+                <span class="form-number">01</span>
+
+                <div>
+                    <h2>Event information</h2>
+                    <p>Start with the basics of your event.</p>
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                <label for="eventTitle">Event title *</label>
+
+                <input
+                    type="text"
+                    id="eventTitle"
+                    maxlength="100"
+                    placeholder="e.g. The Creative Table"
+                    required
+                >
+            </div>
+
+
+            <div class="form-group">
+                <label for="eventDescription">Event description *</label>
+
+                <textarea
+                    id="eventDescription"
+                    rows="5"
+                    maxlength="3000"
+                    placeholder="Tell people what your event is about..."
+                    required
+                ></textarea>
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="eventCategory">Category *</label>
+
+                    <select id="eventCategory" required>
+                        <option value="">Select a category</option>
+                        <option value="creative">Creative & Culture</option>
+                        <option value="business">Business & Networking</option>
+                        <option value="faith">Faith & Community</option>
+                        <option value="learning">Learning & Workshops</option>
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="eventFormat">Event format *</label>
+
+                    <select id="eventFormat" required>
+                        <option value="">Select format</option>
+                        <option value="physical">In person</option>
+                        <option value="online">Online</option>
+                        <option value="hybrid">Hybrid</option>
+                    </select>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="event-form-section">
+
+            <div class="form-section-heading">
+                <span class="form-number">02</span>
+
+                <div>
+                    <h2>Date and location</h2>
+                    <p>Help attendees know when and where to join.</p>
+                </div>
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="eventDate">Event date *</label>
+
+                    <input type="date" id="eventDate" required>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="eventTime">Start time *</label>
+
+                    <input type="time" id="eventTime" required>
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+                <label for="eventLocation">Location / venue *</label>
+
+                <input
+                    type="text"
+                    id="eventLocation"
+                    placeholder="e.g. Ibadan, Nigeria or Online"
+                    required
+                >
+            </div>
+
+        </section>
+
+
+        <section class="event-form-section">
+
+            <div class="form-section-heading">
+                <span class="form-number">03</span>
+
+                <div>
+                    <h2>Tickets and capacity</h2>
+                    <p>Set the registration details for your event.</p>
+                </div>
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="ticketPrice">Ticket price (₦)</label>
+
+                    <input
+                        type="number"
+                        id="ticketPrice"
+                        min="0"
+                        step="0.01"
+                        value="0"
+                        required
+                    >
+
+                    <small>Enter 0 if your event is free.</small>
+                </div>
+
+
+                <div class="form-group">
+                    <label for="eventCapacity">Maximum attendees</label>
+
+                    <input
+                        type="number"
+                        id="eventCapacity"
+                        min="1"
+                        placeholder="e.g. 150"
+                    >
+
+                    <small>Leave blank for unlimited capacity.</small>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="event-form-section">
+
+            <div class="form-section-heading">
+                <span class="form-number">04</span>
+
+                <div>
+                    <h2>Event cover image</h2>
+                    <p>Choose an image that represents your experience.</p>
+                </div>
+            </div>
+
+
+            <div class="form-group">
+                <label for="eventImage">Image URL</label>
+
+                <input
+                    type="url"
+                    id="eventImage"
+                    placeholder="https://example.com/event-image.jpg"
+                >
+
+                <small>
+                    Use a publicly accessible image URL.
+                    We'll add direct image uploads later.
+                </small>
+            </div>
+
+
+            <div class="image-preview" id="imagePreview">
+                <span>Your event image preview will appear here.</span>
+                <img id="previewImage" alt="Event cover preview" hidden>
+            </div>
+
+        </section>
+
+
+        <div class="form-message" id="formMessage" role="status"></div>
+
+
+        <div class="form-actions">
+
+            <button
+                type="button"
+                class="button button-outline"
+                id="saveDraftButton"
+            >
+                Save as draft
+            </button>
+
+            <button
+                type="submit"
+                class="button button-dark"
+                id="publishButton"
+            >
+                Publish event ↗
+            </button>
+
+        </div>
+
+    </form>
+
+</main>
+
+
+<footer class="site-footer">
+
+    <a class="brand brand-footer" href="index.html">
+        <span class="brand-mark">t</span>
+        taventra<span class="brand-dot">.</span>
+    </a>
+
+    <span>Bringing people, events and experiences together.</span>
+
+    <span>© 2026 Taventra.</span>
+
+</footer>
+
+</body>
+</html>

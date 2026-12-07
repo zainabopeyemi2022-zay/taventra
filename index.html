@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Taventra brings people, events and experiences together.">
+  <title>Taventra — Find your next experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Taventra home"><span class="brand-mark">t</span>taventra<span class="brand-dot">.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a href="events.html">Discover</a>
+      <a href="#how-it-works">How it works</a>
+      <a href="#organisers">For organisers</a>
+    </nav>
+    <div class="header-actions">
+      <a class="login-link" href="login.html">Log in</a>
+      <a class="button button-dark button-small" href="signup.html">Get started <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEXT GREAT EXPERIENCE STARTS HERE</div>
+        <h1>Good things<br>happen when<br><span>we gather.</span></h1>
+        <p class="hero-description">Discover experiences worth showing up for. Find events, meet your people and keep every detail in one place.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="events.html">Explore events <span>↗</span></a>
+          <a class="text-link" href="#organisers">I'm an organiser <span>→</span></a>
+        </div>
+        <div class="hero-note"><div class="avatar-stack"><i>J</i><i>M</i><i>A</i></div><span>A better way to bring people together.</span></div>
+      </div>
+      <div class="hero-visual" aria-label="Abstract event experience illustration">
+        <div class="visual-glow"></div>
+        <div class="visual-card card-back"><span class="mini-label">MAKE ROOM FOR</span><strong>Something<br>memorable.</strong><div class="card-line"></div><span class="card-date">GOOD PEOPLE · GOOD ENERGY</span></div>
+        <div class="visual-card card-front">
+          <div class="visual-top"><span>THE EXPERIENCE</span><span class="live-pill">● UPCOMING</span></div>
+          <div class="visual-art"><div class="sun"></div><div class="arch arch-one"></div><div class="arch arch-two"></div><div class="art-caption">IDEAS<br>IN MOTION</div></div>
+          <div class="visual-bottom"><div><strong>Find your next<br>favourite thing.</strong><span>Discover what's happening.</span></div><span class="arrow-circle">↗</span></div>
+        </div>
+        <div class="floating-tag tag-one">✳ &nbsp; Discover</div>
+        <div class="floating-tag tag-two">✦ &nbsp; Connect</div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <span>MADE FOR THE MOMENTS THAT MATTER</span>
+      <div><b>01</b> Discover</div><div><b>02</b> Register</div><div><b>03</b> Show up</div><div><b>04</b> Remember</div>
+    </section>
+
+    <section class="categories-section">
+    <div class="categories-heading">
+        <div>
+            <span class="section-label">A WORLD OF EXPERIENCES</span>
+            <h2>
+                There's always something<br>
+                <span>worth stepping out for.</span>
+            </h2>
+        </div>
+
+        <a href="events.html" class="browse-link">
+            Browse all events <span>→</span>
+        </a>
+    </div>
+
+    <div class="category-grid">
+
+        <a href="events.html?category=creative" class="category-card">
+            <img
+                src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=85"
+                alt="Creative art workshop"
+            >
+            <div class="category-overlay"></div>
+            <div class="category-content">
+                <span class="category-number">01 / 04</span>
+                <h3>Creative & Culture</h3>
+                <span class="category-arrow">↗</span>
+            </div>
+        </a>
+
+        <a href="events.html?category=business" class="category-card">
+            <img
+                src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=85"
+                alt="Professional networking event"
+            >
+            <div class="category-overlay"></div>
+            <div class="category-content">
+                <span class="category-number">02 / 04</span>
+                <h3>Business & Networking</h3>
+                <span class="category-arrow">↗</span>
+            </div>
+        </a>
+
+        <a href="events.html?category=faith" class="category-card">
+            <img
+                src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=85"
+                alt="Community gathering"
+            >
+            <div class="category-overlay"></div>
+            <div class="category-content">
+                <span class="category-number">03 / 04</span>
+                <h3>Faith & Community</h3>
+                <span class="category-arrow">↗</span>
+            </div>
+        </a>
+
+        <a href="events.html?category=learning" class="category-card">
+            <img
+                src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=800&q=85"
+                alt="Educational workshop"
+            >
+            <div class="category-overlay"></div>
+            <div class="category-content">
+                <span class="category-number">04 / 04</span>
+                <h3>Learning & Workshops</h3>
+                <span class="category-arrow">↗</span>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+    <section class="organiser-banner" id="organisers">
+      <div><div class="eyebrow eyebrow-light">BUILT FOR THE PEOPLE BEHIND THE MOMENTS</div><h2>Your event deserves<br>a smoother <span>run.</span></h2><p>Create events, manage registrations and keep your attendees in the loop — all from one workspace.</p><a class="button button-light" href="signup.html">Start organising <span>↗</span></a></div>
+      <div class="banner-orbit"><div class="orbit-ring"></div><div class="orbit-core">t<span>.</span></div><div class="orbit-chip chip-a">REGISTRATION ✓</div><div class="orbit-chip chip-b">ATTENDEES ↗</div><div class="orbit-chip chip-c">YOUR EVENT, IN SYNC</div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="how-it-works">
+    <a class="brand brand-footer" href="index.html"><span class="brand-mark">t</span>taventra<span class="brand-dot">.</span></a>
+    <span>Bringing people, events and experiences together.</span>
+    <span>© <span id="year"></span> Taventra. Built with purpose.</span>
+  </footer>
+</body>
+</html>

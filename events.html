@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Discover Events | Taventra</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/events.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/events.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" href="index.html">
+        <span class="brand-mark">t</span>
+        taventra<span class="brand-dot">.</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <nav class="main-nav" id="mainNav">
+        <a href="events.html">Discover</a>
+        <a href="index.html#how-it-works">How it works</a>
+        <a href="index.html#organisers">For organisers</a>
+    </nav>
+
+    <div class="header-actions">
+        <a class="login-link" href="login.html">Log in</a>
+        <a class="button button-dark button-small" href="signup.html">
+            Get started ↗
+        </a>
+    </div>
+
+</header>
+
+
+<main>
+
+    <!-- INTRODUCTION -->
+
+    <section class="events-hero">
+
+        <span class="eyebrow">DISCOVER SOMETHING NEW</span>
+
+        <h1>
+            Find your next<br>
+            <span>great experience.</span>
+        </h1>
+
+        <p>
+            Discover events, connect with interesting people
+            and find experiences worth showing up for.
+        </p>
+
+        <div class="search-box">
+
+            <input
+                type="search"
+                id="eventSearch"
+                placeholder="Search events, topics or locations..."
+            >
+
+            <button id="searchButton">Search</button>
+
+        </div>
+
+    </section>
+
+
+    <!-- EVENT CATEGORIES -->
+
+    <section class="events-container">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">EXPLORE THE LINE-UP</span>
+                <h2>Events worth showing up for.</h2>
+            </div>
+
+            <span id="resultsCount">6 events</span>
+        </div>
+
+
+        <div class="filter-buttons">
+
+    <button class="filter-chip active" data-filter="all">
+        All events
+    </button>
+
+    <button class="filter-chip" data-filter="creative">
+        Creative & Culture
+    </button>
+
+    <button class="filter-chip" data-filter="business">
+        Business & Networking
+    </button>
+
+    <button class="filter-chip" data-filter="faith">
+        Faith & Community
+    </button>
+
+    <button class="filter-chip" data-filter="learning">
+        Learning & Workshops
+    </button>
+
+</div>
+
+
+        <!-- EVENT CARDS -->
+
+     <!-- EVENT CARDS -->
+
+        <div class="events-grid" id="eventsGrid">
+
+            <article class="event-card"
+                data-category="creative"
+                data-search="creative table art design lagos">
+
+                <div class="event-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=900&q=85"
+                        alt="Creative event installation"
+                    >
+                    <span class="event-category">CREATIVE &amp; CULTURE</span>
+                </div>
+
+                <div class="event-content">
+                    <div class="event-date">
+                        <strong>18</strong>
+                        <span>DEC 2026</span>
+                    </div>
+
+                    <div>
+                        <h3>The Creative Table</h3>
+                        <p>
+                            Ideas, art and conversations with
+                            people making things happen.
+                        </p>
+                        <span class="event-location">
+                            Lagos, Nigeria · In person
+                        </span>
+                    </div>
+                </div>
+
+                <div class="event-footer">
+                    <span>Free registration</span>
+                    <a href="event-details.html?event=creative-table">↗</a>
+                </div>
+
+            </article>
+
+
+            <article class="event-card"
+                data-category="business"
+                data-search="business networking founders ibadan">
+
+                <div class="event-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=900&q=85"
+                        alt="People attending a business conference"
+                    >
+                    <span class="event-category">BUSINESS &amp; NETWORKING</span>
+                </div>
+
+                <div class="event-content">
+                    <div class="event-date">
+                        <strong>20</strong>
+                        <span>DEC 2026</span>
+                    </div>
+
+                    <div>
+                        <h3>Build &amp; Connect</h3>
+                        <p>
+                            A room for founders, makers and
+                            ambitious minds to connect.
+                        </p>
+                        <span class="event-location">
+                            Ibadan, Nigeria · In person
+                        </span>
+                    </div>
+                </div>
+
+                <div class="event-footer">
+                    <span>₦5,000 onwards</span>
+                    <a href="event-details.html?event=build-connect">↗</a>
+                </div>
+
+            </article>
+
+
+            <article class="event-card"
+                data-category="faith"
+                data-search="faith community sisters reflection charity gathering ibadan">
+
+                <div class="event-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=900&q=85"
+                        alt="People gathered for a community event"
+                    >
+                    <span class="event-category">FAITH &amp; COMMUNITY</span>
+                </div>
+
+                <div class="event-content">
+                    <div class="event-date">
+                        <strong>24</strong>
+                        <span>DEC 2026</span>
+                    </div>
+
+                    <div>
+                        <h3>A Day of Reflection &amp; Giving</h3>
+                        <p>
+                            An opportunity to reflect, connect with others
+                            and make a positive difference in the community.
+                        </p>
+                        <span class="event-location">
+                            Ibadan, Nigeria · In person
+                        </span>
+                    </div>
+                </div>
+
+                <div class="event-footer">
+                    <span>Free registration</span>
+                    <a href="event-details.html?event=reflection-giving">↗</a>
+                </div>
+
+            </article>
+
+
+            <article class="event-card"
+                data-category="learning"
+                data-search="design thinking workshop learning online">
+
+                <div class="event-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=85"
+                        alt="People collaborating during a workshop"
+                    >
+                    <span class="event-category">LEARNING &amp; WORKSHOPS</span>
+                </div>
+
+                <div class="event-content">
+                    <div class="event-date">
+                        <strong>23</strong>
+                        <span>DEC 2026</span>
+                    </div>
+
+                    <div>
+                        <h3>Design Thinking Lab</h3>
+                        <p>
+                            A practical workshop for turning
+                            everyday problems into ideas.
+                        </p>
+                        <span class="event-location">
+                            Online · Virtual
+                        </span>
+                    </div>
+                </div>
+
+                <div class="event-footer">
+                    <span>₦3,500 onwards</span>
+                    <a href="event-details.html?event=design-thinking">↗</a>
+                </div>
+
+            </article>
+
+
+            <article class="event-card"
+                data-category="creative"
+                data-search="makers market creative local brands ibadan">
+
+                <div class="event-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=900&q=85"
+                        alt="People gathering at a lively market event"
+                    >
+                    <span class="event-category">CREATIVE &amp; CULTURE</span>
+                </div>
+
+                <div class="event-content">
+                    <div class="event-date">
+                        <strong>27</strong>
+                        <span>DEC 2026</span>
+                    </div>
+
+                    <div>
+                        <h3>The Makers Market</h3>
+                        <p>
+                            Meet independent makers and discover
+                            thoughtful local finds.
+                        </p>
+                        <span class="event-location">
+                            Ibadan, Nigeria · In person
+                        </span>
+                    </div>
+                </div>
+
+                <div class="event-footer">
+                    <span>Free registration</span>
+                    <a href="event-details.html?event=makers-market">↗</a>
+                </div>
+
+            </article>
+
+
+            <article class="event-card"
+                data-category="business"
+                data-search="career growth professional conversation online">
+
+                <div class="event-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=900&q=85"
+                        alt="Speaker presenting at a professional event"
+                    >
+                    <span class="event-category">BUSINESS &amp; NETWORKING</span>
+                </div>
+
+                <div class="event-content">
+                    <div class="event-date">
+                        <strong>29</strong>
+                        <span>DEC 2026</span>
+                    </div>
+
+                    <div>
+                        <h3>The Next Chapter</h3>
+                        <p>
+                            Honest conversations about career growth
+                            and new possibilities.
+                        </p>
+                        <span class="event-location">
+                            Online · Virtual
+                        </span>
+                    </div>
+                </div>
+
+                <div class="event-footer">
+                    <span>Free registration</span>
+                    <a href="event-details.html?event=next-chapter">↗</a>
+                </div>
+
+            </article>
+
+        </div>
+
+        <div id="emptyState" class="empty-state" hidden>
+            <h3>No events found</h3>
+            <p>Try another search or select a different category.</p>
+        </div>
+
+        <p class="demo-note">
+            Sample events are displayed for demonstration purposes.
+        </p>
+
+    </section>
+
+</main>
+
+
+<footer class="site-footer">
+    <a class="brand brand-footer" href="index.html">
+        <span class="brand-mark">t</span>
+        taventra<span class="brand-dot">.</span>
+    </a>
+
+    <span>Bringing people, events and experiences together.</span>
+
+    <span>© 2026 Taventra.</span>
+</footer>
+
+</body>
+</html>

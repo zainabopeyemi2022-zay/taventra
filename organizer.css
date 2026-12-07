@@ -1,0 +1,129 @@
+.organizer-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 45px;
+}
+
+.organizer-welcome h1 {
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(35px, 5vw, 55px);
+    letter-spacing: -2.5px;
+    line-height: 1.15;
+    margin: 16px 0 10px;
+}
+
+.organizer-welcome h1 span {
+    color: #7657ed;
+}
+
+.organizer-welcome p {
+    color: #777688;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.organizer-events {
+    margin-top: 30px;
+}
+
+.organizer-events .section-heading {
+    margin-bottom: 30px;
+}
+
+.organizer-events .section-heading h2 {
+    font-family: "Manrope", sans-serif;
+    font-size: 32px;
+    letter-spacing: -1.5px;
+    margin-top: 10px;
+}
+
+.organizer-events .section-heading a {
+    color: #7657ed;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.organizer-events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.organizer-event-card {
+    background: white;
+    border: 1px solid #eeedf3;
+    border-radius: 13px;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.organizer-event-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+.organizer-event-content {
+    padding: 20px;
+}
+
+.organizer-event-content h3 {
+    font-family: "Manrope", sans-serif;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.organizer-event-content p {
+    color: #777688;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.event-status {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.event-status.published {
+    background: #e7f8ef;
+    color: #218653;
+}
+
+.event-status.draft {
+    background: #fff3dc;
+    color: #a56a13;
+}
+
+.event-status.cancelled {
+    background: #ffe9e9;
+    color: #c03939;
+}
+
+@media (max-width: 900px) {
+    .organizer-events-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .organizer-welcome {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .organizer-events-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .organizer-events .section-heading h2 {
+        font-size: 27px;
+    }
+}

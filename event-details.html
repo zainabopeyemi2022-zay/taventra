@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Event Details | Taventra</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/event-details.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script src="js/sample-events.js" defer></script>
+    <script src="js/event-details.js" defer></script>
+    </head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" href="index.html">
+        <span class="brand-mark">t</span>
+        taventra<span class="brand-dot">.</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <nav class="main-nav" id="mainNav">
+        <a href="events.html">Discover</a>
+        <a href="index.html#how-it-works">How it works</a>
+        <a href="index.html#organisers">For organisers</a>
+    </nav>
+
+    <div class="header-actions">
+        <a class="login-link" href="login.html">Log in</a>
+        <a class="button button-dark button-small" href="signup.html">
+            Get started ↗
+        </a>
+    </div>
+
+</header>
+
+<main class="details-page">
+
+    <a href="events.html" class="back-link">
+        ← Back to events
+    </a>
+
+
+    <!-- EVENT HERO -->
+
+    <section class="details-hero">
+
+        <div class="details-image">
+
+            <img id="eventImage" src="" alt="">
+
+            <span id="eventCategory" class="event-category"></span>
+
+        </div>
+
+        <div class="details-intro">
+
+            <span class="eyebrow">YOUR NEXT EXPERIENCE STARTS HERE</span>
+
+            <h1 id="eventTitle"></h1>
+
+            <p id="eventShortDescription"></p>
+
+            <div class="details-meta">
+
+                <div>
+                    <span>DATE</span>
+                    <strong id="eventDate"></strong>
+                </div>
+
+                <div>
+                    <span>LOCATION</span>
+                    <strong id="eventLocation"></strong>
+                </div>
+
+                <div>
+                    <span>FORMAT</span>
+                    <strong id="eventFormat"></strong>
+                </div>
+
+            </div>
+
+            <a href="#registration" class="button button-dark details-cta">
+                Register for event ↗
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- EVENT INFORMATION -->
+
+    <section class="details-layout">
+
+        <div class="details-main">
+
+            <div class="details-section">
+
+                <span class="eyebrow">ABOUT THIS EVENT</span>
+
+                <h2>More than just an event.</h2>
+
+                <p id="eventDescription"></p>
+
+            </div>
+
+
+            <div class="details-section">
+
+                <span class="eyebrow">WHAT TO EXPECT</span>
+
+                <h2>Here's what's in store.</h2>
+
+                <div id="eventHighlights" class="highlights-list"></div>
+
+            </div>
+
+
+            <div class="details-section">
+
+                <span class="eyebrow">EVENT SCHEDULE</span>
+
+                <h2>Plan your experience.</h2>
+
+                <div id="eventSchedule" class="schedule-list"></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- REGISTRATION CARD -->
+
+        <aside class="registration-card" id="registration">
+
+            <span class="eyebrow">SAVE YOUR SPOT</span>
+
+            <h2>Be part of the experience.</h2>
+
+            <p>
+                Ready to attend? Secure your place at this event.
+            </p>
+
+            <div class="ticket-price">
+
+                <span>Ticket price</span>
+
+                <strong id="eventPrice"></strong>
+
+            </div>
+
+            <a id="registerButton"
+               href="#"
+               class="button button-dark registration-button">
+
+                Register for event ↗
+
+            </a>
+
+            <p class="registration-note">
+            Secure your spot and get ready for the experience.
+            </p>
+
+        </aside>
+
+    </section>
+
+
+</main>
+
+
+<footer class="site-footer">
+
+    <a class="brand brand-footer" href="index.html">
+        <span class="brand-mark">t</span>
+        taventra<span class="brand-dot">.</span>
+    </a>
+
+    <span>Bringing people, events and experiences together.</span>
+
+    <span>© 2026 Taventra.</span>
+
+</footer>
+
+</body>
+</html>

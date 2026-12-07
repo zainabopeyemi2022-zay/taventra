@@ -1,0 +1,259 @@
+.events-hero {
+    background: #f0eff8;
+    padding: 80px 9%;
+}
+
+.events-hero h1 {
+    font: 800 clamp(48px, 6vw, 72px)/1.1 Manrope;
+    letter-spacing: -4px;
+    margin: 22px 0;
+}
+
+.events-hero h1 span {
+    color: #7657ed;
+}
+
+.events-hero p {
+    color: #737386;
+    line-height: 1.8;
+    max-width: 450px;
+}
+
+.search-box {
+    display: flex;
+    max-width: 580px;
+    background: white;
+    padding: 8px;
+    border-radius: 10px;
+    margin-top: 28px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 12px;
+    font-size: 13px;
+}
+
+.search-box button {
+    background: #7657ed;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.events-container {
+    padding: 75px 9%;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+}
+
+.section-heading h2 {
+    font: 800 36px Manrope;
+    letter-spacing: -1.5px;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 30px 0;
+}
+
+.filter-chip {
+    border: 1px solid #e6e4ee;
+    background: white;
+    padding: 11px 18px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.filter-chip.active {
+    background: #171725;
+    color: white;
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.event-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    background: white;
+    border: 1px solid #eeedf3;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px #27204415;
+}
+
+.event-image {
+    height: 195px;
+    position: relative;
+    overflow: hidden;
+}
+
+.event-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: 0.4s;
+}
+
+.event-card:hover .event-image img {
+    transform: scale(1.05);
+}
+
+.event-category {
+    position: absolute;
+    bottom: 13px;
+    left: 13px;
+    background: white;
+    padding: 8px 10px;
+    border-radius: 5px;
+    font-size: 8px;
+    font-weight: 700;
+}
+
+.event-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 18px 15px;
+    min-height: 145px;
+    box-sizing: border-box;
+}
+
+.event-content > div:last-child {
+    flex: 1;
+    min-width: 0;
+}
+
+
+.event-date {
+    background: #f1efff;
+    color: #7657ed;
+    border-radius: 7px;
+    padding: 9px;
+    text-align: center;
+    height: fit-content;
+    min-width: 45px;
+}
+
+.event-date strong {
+    display: block;
+    font: 800 18px Manrope;
+}
+
+.event-date span {
+    font-size: 8px;
+}
+
+.event-content h3 {
+    font: 800 15px Manrope;
+    margin: 0 0 8px;
+    overflow-wrap: break-word;
+}
+
+.event-content p {
+    font-size: 11px;
+    color: #777688;
+    line-height: 1.6;
+    overflow-wrap: break-word;
+}
+
+.event-location {
+    font-size: 9px;
+    color: #9291a0;
+}
+
+.event-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px 15px;
+    border-top: 1px solid #f0eff4;
+    font-size: 10px;
+}
+
+.event-footer a {
+    color: #7657ed;
+    font-weight: 700;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 50px;
+}
+
+.demo-note {
+    color: #9695a3;
+    font-size: 10px;
+    margin-top: 25px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+
+    .events-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+    }
+
+    .events-container,
+    .events-hero {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .events-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 22px;
+    }
+
+    .events-hero {
+        padding: 55px 7%;
+    }
+
+    .events-container {
+        padding: 55px 7%;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
+    }
+
+    .event-image {
+        height: 220px;
+    }
+
+}
+.event-card[hidden] {
+    display: none !important;
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Dashboard | Taventra</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase.js" defer></script>
+    <script src="js/attendee-dashboard.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" href="index.html">
+        <span class="brand-mark">t</span>
+        taventra<span class="brand-dot">.</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+<nav class="main-nav" id="mainNav">
+    <a href="events.html">Discover events</a>
+    <a href="attendee-dashboard.html">My dashboard</a>
+</nav>
+
+    <div class="header-actions">
+        <span id="welcomeName">Welcome!</span>
+        <button id="logoutButton" class="button button-dark button-small">
+            Log out
+        </button>
+    </div>
+
+</header>
+
+
+<main class="dashboard-page">
+
+    <section class="dashboard-welcome">
+
+        <div>
+            <span class="eyebrow">YOUR TAVENTRA SPACE</span>
+
+            <h1>Hello, <span id="attendeeName">there</span>.</h1>
+
+            <p>
+                Your experiences, registrations and tickets
+                all in one place.
+            </p>
+        </div>
+
+        <a href="events.html" class="button button-dark">
+            Explore events ↗
+        </a>
+
+    </section>
+
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <section class="dashboard-stats">
+
+        <div class="stat-card">
+            <span>My registrations</span>
+            <strong id="totalRegistrations">0</strong>
+            <small>All registered events</small>
+        </div>
+
+        <div class="stat-card">
+            <span>Upcoming events</span>
+            <strong id="upcomingEvents">0</strong>
+            <small>Events yet to happen</small>
+        </div>
+
+        <div class="stat-card">
+            <span>Past events</span>
+            <strong id="pastEvents">0</strong>
+            <small>Events already completed</small>
+        </div>
+
+    </section>
+
+
+    <!-- REGISTERED EVENTS -->
+
+    <section class="my-events-section">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">YOUR EXPERIENCES</span>
+                <h2>My events</h2>
+            </div>
+
+            <a href="events.html">Discover more ↗</a>
+        </div>
+
+
+        <div id="eventsLoading" class="dashboard-message">
+            Loading your events...
+        </div>
+
+
+        <div id="myEventsGrid" class="my-events-grid"></div>
+
+
+        <div id="emptyEvents" class="empty-dashboard" hidden>
+
+            <div class="empty-icon">✦</div>
+
+            <h3>Your next experience awaits.</h3>
+
+            <p>
+                You haven't registered for any events yet.
+                Explore Taventra and find something you'll love.
+            </p>
+
+            <a href="events.html" class="button button-dark">
+                Explore events ↗
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer class="site-footer">
+
+    <a class="brand brand-footer" href="index.html">
+        <span class="brand-mark">t</span>
+        taventra<span class="brand-dot">.</span>
+    </a>
+
+    <span>Bringing people, events and experiences together.</span>
+
+    <span>© 2026 Taventra.</span>
+
+</footer>
+
+</body>
+</html>

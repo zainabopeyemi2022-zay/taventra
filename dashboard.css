@@ -1,0 +1,226 @@
+.dashboard-page {
+    background: #f8f7fc;
+    min-height: 80vh;
+    padding: 65px 9% 90px;
+}
+
+.dashboard-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 45px;
+}
+
+.dashboard-welcome h1 {
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(35px, 5vw, 55px);
+    letter-spacing: -2.5px;
+    margin: 16px 0 10px;
+}
+
+.dashboard-welcome h1 span {
+    color: #7657ed;
+}
+
+.dashboard-welcome p {
+    color: #777688;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 65px;
+}
+
+.stat-card {
+    background: white;
+    border: 1px solid #eeedf3;
+    border-radius: 13px;
+    padding: 25px;
+}
+
+.stat-card span,
+.stat-card small {
+    display: block;
+    color: #777688;
+    font-size: 12px;
+}
+
+.stat-card strong {
+    display: block;
+    font-family: "Manrope", sans-serif;
+    font-size: 34px;
+    margin: 15px 0 8px;
+    color: #171725;
+}
+
+
+.my-events-section {
+    margin-top: 30px;
+}
+
+.my-events-section .section-heading {
+    margin-bottom: 30px;
+}
+
+.my-events-section .section-heading h2 {
+    font-family: "Manrope", sans-serif;
+    font-size: 32px;
+    letter-spacing: -1.5px;
+    margin-top: 10px;
+}
+
+.my-events-section .section-heading a {
+    color: #7657ed;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+
+.my-events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.my-event-card {
+    background: white;
+    border: 1px solid #eeedf3;
+    border-radius: 13px;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.my-event-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+.my-event-content {
+    padding: 20px;
+}
+
+.my-event-content h3 {
+    font-family: "Manrope", sans-serif;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.my-event-content p {
+    color: #777688;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.ticket-reference {
+    background: #f3f0ff;
+    color: #7657ed;
+    padding: 12px;
+    border-radius: 7px;
+    font-size: 11px;
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.registration-badge {
+    display: inline-block;
+    background: #e7f8ef;
+    color: #218653;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+
+.dashboard-message {
+    padding: 30px;
+    text-align: center;
+    color: #777688;
+    font-size: 13px;
+}
+
+.empty-dashboard {
+    background: white;
+    border: 1px solid #eeedf3;
+    border-radius: 15px;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.empty-icon {
+    font-size: 38px;
+    color: #7657ed;
+}
+
+.empty-dashboard h3 {
+    font-family: "Manrope", sans-serif;
+    font-size: 22px;
+    margin: 15px 0 10px;
+}
+
+.empty-dashboard p {
+    max-width: 400px;
+    margin: 0 auto 25px;
+    color: #777688;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+@media (max-width: 900px) {
+
+    .dashboard-page {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+
+    .my-events-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .dashboard-page {
+        padding: 45px 7% 65px;
+    }
+
+    .dashboard-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 20px;
+    }
+
+    .my-events-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .my-events-section .section-heading h2 {
+        font-size: 27px;
+    }
+
+}
