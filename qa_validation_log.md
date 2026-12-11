@@ -1,0 +1,12 @@
+# Taventra — Test & Validation Evidence Log
+
+
+| ID | Test Scenario | Steps Performed | Expected Result | Status | Evidence / Notes |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| TC-01 | Organizer Event Creation & Publishing | Log in as organizer -> open `create-event.html` -> fill details, cover image, schedule, media -> click Publish | Event saves to Supabase (`status = published`), redirects to `organizer-dashboard.html`, and increments event counters | Pass | Screenshot: Organizer workspace & published event card |
+| TC-02 | Edit Published Event Without Re-typing | Click **Edit** on a published event (`?edit=<id>`) -> update image/details/schedule -> save | Existing data pre-fills cleanly; `.update()` saves changes without creating a duplicate event | Pass | Screenshot: Edit form & updated event details |
+| TC-03 | Shareable Event Link & Copy Action | Click **Copy link** on organizer card -> paste URL in browser tab | Copies `event-details.html?event=<id>`, shows `Copied ✓` state, and loads event details & schedule | Pass | Screenshot: Event details page |
+| TC-04 | Unauthenticated Attendee Sign-Up Redirect | Open registration while logged out -> click **Sign up to continue ↗** -> complete sign-up | Redirects to `signup.html?next=...` and returns user to the event registration flow | Pass | Screenshot: Sign-in/sign-up prompt card |
+| TC-05 | Ticket Registration & Duplicate Guard | Submit registration form for an event -> attempt second registration for same event | First registration inserts with `TV-...` reference and appears in dashboard/records; duplicate attempt is blocked cleanly | Pass | Screenshot: Confirmed registration & attendee records |
+| TC-06 | Organizer Attendee Records & CSV Export | Click **Total registrations** or attendee count on event card -> click **Export CSV ↗** | Displays attendee name, email, phone, ticket type, reference, and amount; downloads CSV file | Pass | Screenshot: Attendee records modal |
+| TC-07 | Responsive & Error Handling Check | Test smaller/mobile width and submit invalid/empty inputs | Layout adapts cleanly without horizontal overflow; clear validation/error messages appear | Pass | Screenshot: Mobile / validation view |
