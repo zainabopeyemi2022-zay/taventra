@@ -51,14 +51,17 @@ function showMessage(message, type = "error") {
     formMessage.style.color = type === "success" ? "#218653" : "#c03939";
 }
 
-function showError(htmlMessage) {
+function showError(htmlMessage, heading = "Registration unavailable", showExplore = true) {
+    registrationLayout.style.display = "block";
     registrationLayout.innerHTML = `
-        <div class="empty-state">
-            <h2>Registration unavailable</h2>
-            <p>${htmlMessage}</p>
-            <a href="events.html" class="button button-dark">
-                Explore other events ↗
-            </a>
+        <div class="empty-state" style="max-width:480px;margin:24px auto;padding:36px 28px;background:#fff;border:1px solid #e7e5f0;border-radius:20px;text-align:center;">
+            <h2 style="margin-bottom:10px;">${heading}</h2>
+            <div style="color:#5d5d72;line-height:1.6;">${htmlMessage}</div>
+            ${showExplore ? `
+                <div style="margin-top:20px;">
+                    <a href="events.html" class="button button-dark">Explore other events ↗</a>
+                </div>
+            ` : ""}
         </div>
     `;
 }
@@ -70,13 +73,22 @@ async function checkUser() {
     const { data, error } = await taventraSupabase.auth.getUser();
 
     if (error || !data.user) {
-        const loginUrl =
-            `login.html?redirect=${encodeURIComponent(window.location.href)}`;
+        const returnTarget = `register.html?event=${encodeURIComponent(eventId || "")}`;
+        const signupUrl = `signup.html?next=${encodeURIComponent(returnTarget)}`;
+        const loginUrl = `login.html?redirect=${encodeURIComponent(window.location.href)}`;
 
-        showError(`
-            Please log in to your Taventra account before registering.<br><br>
-            <a href="${loginUrl}" class="button button-dark">Log in to continue ↗</a>
-        `);
+        showError(
+            `
+                <p style="margin:0 0 22px;">Create a free Taventra account or log in to complete your ticket registration.</p>
+                <div style="display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;margin-bottom:18px;">
+                    <a href="${signupUrl}" class="button button-dark">Sign up to continue ↗</a>
+                    <a href="${loginUrl}" class="button button-outline" style="padding:12px 20px;border:1px solid #d7d4e6;border-radius:999px;">Log in</a>
+                </div>
+                <a href="events.html" style="font-size:14px;color:#5d5d72;text-decoration:underline;">← Explore other events</a>
+            `,
+            "Sign in to reserve your spot.",
+            false
+        );
         return false;
     }
 
@@ -147,6 +159,9 @@ function populateEventSummary(event) {
     ticketSelect.value = ticketName;
 
     document.getElementById("summaryPrice").textContent = formatPrice(price);
+    if (price > 0 && submitButton) {
+        submitButton.textContent = `Get ticket (${formatPrice(price)}) ↗`;
+    }
 }
 
 // ==========================================
@@ -158,7 +173,6 @@ async function loadEvent() {
         return false;
     }
 
-    // 1. Check built-in sample events first
     const sampleEvents = typeof TAVENTRA_SAMPLE_EVENTS !== "undefined"
         ? TAVENTRA_SAMPLE_EVENTS
         : {};
@@ -170,7 +184,6 @@ async function loadEvent() {
         return true;
     }
 
-    // 2. Otherwise load live event from Supabase
     const { data: event, error } = await taventraSupabase
         .from("events")
         .select(`
@@ -222,6 +235,7 @@ async function handleRegistration(event) {
 
     if (!selectedEvent || !currentUser) return;
 
+    const price = Number(selectedEvent.ticket_price);
     const fullName = document.getElementById("fullName").value.trim();
     const email = document.getElementById("email").value.trim();
     const phone = document.getElementById("phone").value.trim();
@@ -243,26 +257,22 @@ async function handleRegistration(event) {
     }
 
     submitButton.disabled = true;
-    submitButton.textContent = "Processing registration...";
+    submitButton.textContent = "Confirming ticket...";
 
     try {
-        const price = Number(selectedEvent.ticket_price);
         const registrationReference = generateReference();
 
-        // Demo/sample events cannot be inserted as UUID foreign keys in Supabase
         if (isSampleEvent) {
             showMessage(
-                `Demo registration confirmed! Reference: ${registrationReference}`,
+                `Ticket confirmed! Reference: ${registrationReference}`,
                 "success"
             );
-            submitButton.textContent = "Registration complete";
+            submitButton.textContent = "Ticket confirmed";
             setTimeout(() => {
                 window.location.href = "attendee-dashboard.html";
             }, 2500);
             return;
         }
-
-        const registrationStatus = price === 0 ? "confirmed" : "pending";
 
         const { data, error } = await taventraSupabase
             .from("registrations")
@@ -270,8 +280,8 @@ async function handleRegistration(event) {
                 event_id: selectedEvent.id,
                 attendee_id: currentUser.id,
                 ticket_type: ticketType,
-                amount_paid: 0,
-                registration_status: registrationStatus,
+                amount_paid: price,
+                registration_status: "confirmed",
                 registration_reference: registrationReference
             })
             .select()
@@ -292,22 +302,18 @@ async function handleRegistration(event) {
             console.error("Profile update failed:", profileError);
         }
 
-        const successMessage = price === 0
-            ? "Your registration is confirmed!"
-            : "Your registration has been received. Payment is still pending.";
-
         showMessage(
-            `${successMessage} Reference: ${data.registration_reference}`,
+            `Ticket confirmed (${formatPrice(price)})! Reference: ${data.registration_reference}`,
             "success"
         );
 
         form.reset();
         ticketSelect.value = ticketType;
-        submitButton.textContent = "Registration complete";
+        submitButton.textContent = "Ticket confirmed";
 
         setTimeout(() => {
             window.location.href = "attendee-dashboard.html";
-        }, 3000);
+        }, 2500);
 
     } catch (error) {
         console.error("Registration error:", error);
@@ -319,7 +325,9 @@ async function handleRegistration(event) {
         }
 
         submitButton.disabled = false;
-        submitButton.textContent = "Complete registration ↗";
+        submitButton.textContent = price > 0
+            ? `Get ticket (${formatPrice(price)}) ↗`
+            : "Complete registration ↗";
     }
 }
 

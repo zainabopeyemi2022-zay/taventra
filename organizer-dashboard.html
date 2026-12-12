@@ -11,10 +11,10 @@
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/organizer.css">
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
     <script src="js/supabase.js" defer></script>
-    <script src="js/organizer-dashboard.js" defer></script>
     <script src="js/main.js" defer></script>
+    <script src="js/organizer-dashboard.js" defer></script>
 </head>
 
 <body>
@@ -69,22 +69,22 @@
     <section class="dashboard-stats">
 
         <div class="stat-card">
-            <span>Total events</span>
-            <strong id="totalEvents">0</strong>
-            <small>Events in your workspace</small>
-        </div>
+    <span>Total events</span>
+    <strong id="totalCount">0</strong>
+    <small>Events in your workspace</small>
+</div>
 
-        <div class="stat-card">
-            <span>Published events</span>
-            <strong id="publishedEvents">0</strong>
-            <small>Visible to attendees</small>
-        </div>
+    <div class="stat-card">
+        <span>Published events</span>
+        <strong id="publishedCount">0</strong>
+        <small>Visible to attendees</small>
+    </div>
 
-        <div class="stat-card">
-            <span>Total registrations</span>
-            <strong id="totalAttendees">0</strong>
-            <small>Across your events</small>
-        </div>
+    <div class="stat-card">
+        <span>Total registrations</span>
+        <strong id="registrationsCount">0</strong>
+        <small>Across your events</small>
+    </div>
 
     </section>
 

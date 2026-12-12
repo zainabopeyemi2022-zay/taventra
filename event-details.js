@@ -44,17 +44,26 @@ function formatDate(dateValue) {
     }).format(new Date(dateValue));
 }
 
-function formatTime(timeValue) {
-    if (!timeValue) return "";
-    const parts = timeValue.split(":");
-    const date = new Date();
-    date.setHours(Number(parts[0]), Number(parts[1]), 0, 0);
+function formatTime(value) {
+    if (!value) return "";
 
-    return new Intl.DateTimeFormat("en", {
+    let dateObj;
+    if (String(value).includes("T") || String(value).includes("+") || String(value).endsWith("Z")) {
+        dateObj = new Date(value);
+    } else {
+        const parts = String(value).split(":");
+        dateObj = new Date();
+        dateObj.setHours(Number(parts[0]), Number(parts[1]), 0, 0);
+    }
+
+    if (Number.isNaN(dateObj.getTime())) return "";
+
+    return new Intl.DateTimeFormat("en-GB", {
         hour: "numeric",
         minute: "2-digit",
-        hour12: true
-    }).format(date);
+        hour12: true,
+        timeZone: "Africa/Lagos"
+    }).format(dateObj);
 }
 
 function formatPrice(price) {
@@ -77,39 +86,43 @@ function renderSchedule(sessions) {
     scheduleContainer.innerHTML = "";
 
     if (!sessions || sessions.length === 0) {
-        scheduleContainer.textContent =
-            "The event schedule will be announced by the organiser.";
+        scheduleContainer.innerHTML =
+            `<p class="schedule-empty">The event schedule will be announced by the organiser.</p>`;
         return;
     }
 
     sessions.forEach(session => {
-        const item = document.createElement("div");
-        item.className = "schedule-item";
+        const card = document.createElement("article");
+        card.className = "schedule-card";
 
         const startTime = formatTime(session.start_time);
         const endTime = formatTime(session.end_time);
-        const timeLabel = endTime ? `${startTime} – ${endTime}` : startTime;
+        const timeLabel = endTime ? `${startTime} – ${endTime}` : (startTime || "Scheduled session");
 
-        const time = document.createElement("span");
-        time.textContent = timeLabel;
+        const badge = document.createElement("span");
+        badge.className = "schedule-time-badge";
+        badge.textContent = timeLabel;
 
         const title = document.createElement("h3");
         title.textContent = session.session_title;
 
-        const description = document.createElement("p");
-        description.textContent = session.description || "";
-
-        item.appendChild(time);
-        item.appendChild(title);
-        item.appendChild(description);
+        card.append(badge, title);
 
         if (session.speaker_name) {
-            const speaker = document.createElement("p");
+            const speaker = document.createElement("span");
+            speaker.className = "schedule-speaker";
             speaker.textContent = `Speaker: ${session.speaker_name}`;
-            item.appendChild(speaker);
+            card.appendChild(speaker);
         }
 
-        scheduleContainer.appendChild(item);
+        const notes = session.session_description || session.description || "";
+        if (notes) {
+            const description = document.createElement("p");
+            description.textContent = notes;
+            card.appendChild(description);
+        }
+
+        scheduleContainer.appendChild(card);
     });
 }
 
@@ -166,6 +179,72 @@ function renderEvent(event) {
     registerButton.href = `register.html?event=${encodeURIComponent(event.id)}`;
 
     renderHighlights(event.highlights);
+    renderEventMedia(event);
+}
+
+// ==========================================
+// MEDIA RENDER HELPERS (VIDEO & AUDIO)
+// ==========================================
+function getYouTubeEmbedUrl(url) {
+    if (!url) return null;
+    try {
+        const parsed = new URL(url);
+        if (parsed.hostname.includes("youtu.be")) {
+            const id = parsed.pathname.replace("/", "").trim();
+            return id ? `https://www.youtube.com/embed/${id}` : null;
+        }
+        if (parsed.hostname.includes("youtube.com")) {
+            const id = parsed.searchParams.get("v");
+            return id ? `https://www.youtube.com/embed/${id}` : null;
+        }
+    } catch {
+        return null;
+    }
+    return null;
+}
+
+function renderEventMedia(event) {
+    const section = document.getElementById("eventMediaSection");
+    const container = document.getElementById("eventMediaContainer");
+    if (!section || !container) return;
+
+    container.innerHTML = "";
+    let hasMedia = false;
+
+    if (event.promo_video_url) {
+        hasMedia = true;
+        const embedUrl = getYouTubeEmbedUrl(event.promo_video_url);
+
+        if (embedUrl) {
+            const iframe = document.createElement("iframe");
+            iframe.src = embedUrl;
+            iframe.title = `${event.title} video preview`;
+            iframe.loading = "lazy";
+            iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+            iframe.allowFullscreen = true;
+            iframe.className = "event-video-embed";
+            container.appendChild(iframe);
+        } else {
+            const video = document.createElement("video");
+            video.src = event.promo_video_url;
+            video.controls = true;
+            video.preload = "metadata";
+            video.className = "event-video-player";
+            container.appendChild(video);
+        }
+    }
+
+    if (event.promo_audio_url) {
+        hasMedia = true;
+        const audio = document.createElement("audio");
+        audio.src = event.promo_audio_url;
+        audio.controls = true;
+        audio.preload = "metadata";
+        audio.className = "event-audio-player";
+        container.appendChild(audio);
+    }
+
+    section.hidden = !hasMedia;
 }
 
 function showError(message) {
@@ -192,7 +271,6 @@ async function loadEventDetails() {
         return;
     }
 
-    // 1. Check shared sample events first
     const sampleEvents = typeof TAVENTRA_SAMPLE_EVENTS !== "undefined"
         ? TAVENTRA_SAMPLE_EVENTS
         : {};
@@ -204,7 +282,6 @@ async function loadEventDetails() {
         return;
     }
 
-    // 2. Otherwise query Supabase
     try {
         const { data: event, error } = await taventraSupabase
             .from("events")
@@ -217,7 +294,9 @@ async function loadEventDetails() {
                 location,
                 event_image,
                 ticket_price,
-                event_format
+                event_format,
+                promo_video_url,
+                promo_audio_url
             `)
             .eq("id", eventId)
             .eq("status", "published")
@@ -252,7 +331,7 @@ async function loadEventSchedule(eventId) {
             .from("event_schedules")
             .select(`
                 session_title,
-                description,
+                session_description,
                 start_time,
                 end_time,
                 speaker_name
@@ -266,8 +345,8 @@ async function loadEventSchedule(eventId) {
 
     } catch (error) {
         console.error("Error loading schedule:", error);
-        scheduleContainer.textContent =
-            "The event schedule is currently unavailable.";
+        scheduleContainer.innerHTML =
+            `<p class="schedule-empty">The event schedule is currently unavailable.</p>`;
     }
 }
 

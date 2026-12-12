@@ -6,10 +6,26 @@ const signupForm = document.getElementById("signupForm");
 const authMessage = document.getElementById("authMessage");
 const signupButton = document.getElementById("signupButton");
 
+const signupParams = new URLSearchParams(window.location.search);
+const nextTarget = signupParams.get("next");
+
+function getSafeNextUrl(fallbackUrl) {
+    if (!nextTarget) return fallbackUrl;
+    try {
+        const parsed = new URL(nextTarget, window.location.origin);
+        if (parsed.origin === window.location.origin) {
+            return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+        }
+    } catch {
+        // Ignore malformed next param
+    }
+    return fallbackUrl;
+}
+
 async function checkExistingSession() {
     const { data } = await taventraSupabase.auth.getSession();
     if (data?.session?.user) {
-        window.location.href = "events.html";
+        window.location.href = getSafeNextUrl("events.html");
     }
 }
 
@@ -39,7 +55,10 @@ signupForm.addEventListener("submit", async function (event) {
     authMessage.textContent = "";
 
     try {
-        const redirectTo = new URL("login.html", window.location.href).href;
+        const redirectTo = new URL(
+            getSafeNextUrl("login.html"),
+            window.location.href
+        ).href;
 
         const { data, error } = await taventraSupabase.auth.signUp({
             email,
@@ -56,18 +75,20 @@ signupForm.addEventListener("submit", async function (event) {
 
         if (error) throw error;
 
+        const defaultDashboard = role === "organizer"
+            ? "organizer-dashboard.html"
+            : "attendee-dashboard.html";
+
         if (data.session) {
             authMessage.style.color = "#218653";
             authMessage.textContent =
                 "Your account has been created successfully. Redirecting...";
 
-            window.location.href = role === "organizer"
-                ? "organizer-dashboard.html"
-                : "attendee-dashboard.html";
+            window.location.href = getSafeNextUrl(defaultDashboard);
         } else {
             authMessage.style.color = "#218653";
             authMessage.textContent =
-                "Account created! Please check your email to confirm your account before logging in.";
+                "Account created! You can log in now and continue to your event.";
             signupButton.textContent = "Account created";
         }
 
